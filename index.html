@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>King Jr. Meal Forecasting Challenge</title>
+<meta name="description" content="MSU Broad College case competition, Spring 2027: the King Jr. Meal Forecasting Challenge.">
+<style>
+/* Layout: green masthead band like the printed flyer, then one readable column of sections on white */
+:root {
+  --green: #18453B;
+  --green-soft: #E7EEEB;
+  --orange: #C24E00;
+  --ink: #17211E;
+  --muted: #3E4A46;
+  --faint: #55625D;
+  --rule: #D5DCD9;
+  --paper: #FFFFFF;
+  --on-green: #FFFFFF;
+  --on-green-accent: #FFB37A;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+header.hero {
+  background: var(--green);
+  color: var(--on-green);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.25rem);
+  padding-bottom: 2.25rem;
+}
+.eyebrow {
+  margin: 0 0 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 7vw, 2.8rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.lede { margin: 0; font-size: 1.05rem; max-width: 62ch; }
+main .wrap { padding-block: 0.5rem 2.5rem; }
+section { padding-top: 2rem; }
+section + section { border-top: 1px solid var(--rule); margin-top: 2rem; }
+h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--green);
+  text-wrap: balance;
+}
+h2::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  background: var(--orange);
+  border-radius: 2px;
+  margin-bottom: 0.7rem;
+}
+h3 {
+  margin: 1.4rem 0 0.5rem;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+p { margin: 0 0 0.9rem; max-width: 65ch; }
+p:last-child { margin-bottom: 0; }
+.callout {
+  background: var(--green-soft);
+  border-left: 4px solid var(--orange);
+  padding: 0.9rem 1rem;
+  border-radius: 0 8px 8px 0;
+  font-weight: 700;
+  color: var(--green);
+}
+ul { margin: 0 0 0.9rem; padding-left: 1.2rem; }
+li { margin-bottom: 0.45rem; padding-left: 0.2rem; }
+li::marker { color: var(--orange); }
+
+/* Award table */
+.awards { margin-top: 1.75rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-green);
+  background: var(--green);
+  padding: 0.6rem 0.75rem;
+}
+td { padding: 0.75rem; vertical-align: top; border-bottom: 1px solid var(--rule); }
+td.award { font-weight: 700; color: var(--green); }
+td.amount { font-weight: 800; color: var(--orange); white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .awards table, .awards tbody, .awards tr, .awards td { display: block; width: auto; }
+  .awards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .awards tr {
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .awards td { border: 0; padding: 0; }
+  .awards td.award { font-size: 1.02rem; }
+  .awards td.amount { font-size: 1.3rem; margin: 0.15rem 0 0.35rem; }
+  .awards td.basis { color: var(--muted); }
+}
+
+/* Key dates */
+.dates { list-style: none; padding: 0; margin: 0; }
+.dates li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.dates li:first-child { border-top: 1px solid var(--rule); }
+.dates strong { color: var(--orange); font-variant-numeric: tabular-nums; }
+.dates span { min-width: 0; }
+@media (max-width: 480px) {
+  .dates li { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+.sponsor {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.88rem;
+  color: var(--faint);
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">MSU BROAD COLLEGE · CASE COMPETITION · SPRING 2027</p>
+    <h1>The King Jr. Meal Forecasting Challenge</h1>
+    <p class="lede">Predict how many kids meals each of about 6,600 Burger King restaurants will sell during the next three toy promotions, then show how the kids meal can grow restaurant sales. Real data, a real supply chain, and your forecast scored against what actually sells.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="awards">
+      <table>
+        <thead>
+          <tr><th scope="col">Award</th><th scope="col">Amount</th><th scope="col">Basis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="award">First place (Undergraduate)</td><td class="amount">$1,000</td><td class="basis">Highest overall judged score among undergraduate teams of AUV Growth ideas.</td></tr>
+          <tr><td class="award">First place&nbsp;(Graduate-Led)</td><td class="amount">$1,000</td><td class="basis">Highest overall judged score among graduate-led teams, including all-graduate teams and mixed graduate–undergraduate teams of AUV Growth ideas.</td></tr>
+          <tr><td class="award">Forecast Accuracy Award</td><td class="amount">$1,000</td><td class="basis">Lowest error on a held-out promotion, benchmarked against RSI's model</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section>
+      <h2>The problem you're solving</h2>
+      <p>Every King Jr. meal comes with a toy, and every toy promotion is a bet placed months in advance. The lead time on production and shipping is typically 10-12 months out. Restaurant Services, Inc. (RSI), the supply chain cooperative for the Burger King system, buys millions of toys for each promotion and splits them across restaurants and 29 distribution centers before a single meal is sold.</p>
+      <p>Guess wrong and some markets and locations run out in the first week while others sit on boxes of leftovers. Launch weeks for a hot property can more than double normal kids meal sales, and no two properties behave the same.</p>
+      <p class="callout">Your job: tell RSI how many, where, and when, and what would make the kids meal sell more.</p>
+    </section>
+
+    <section>
+      <h2>What you get</h2>
+      <h3>Two years of real sales data</h3>
+      <ul>
+        <li>Daily King Jr. meal sales for every US restaurant, January 2025 through November 2026</li>
+        <li>Daily Bundle sales (when applicable) for each US restaurant, January 2025 through November 2026</li>
+        <li>Price, order counts, and sales by channel: drive-thru, kiosk, mobile order, delivery</li>
+        <li>Location: state, media market, and distribution center</li>
+        <li>Dates of 16 past toy promotions, from Peppa Pig to Hello Kitty</li>
+      </ul>
+      <h3>How the data is handled</h3>
+      <ul>
+        <li>Hosted in a secure cloud database for registered teams only</li>
+        <li>Restaurant identities are masked with only latitude and longitude provided and an assigned location #</li>
+        <li>Analyze with enterprise-grade AI tools, with data sharing and model training turned off</li>
+        <li>Data is removed when the competition ends</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What you deliver</h2>
+      <h3>1. A forecast for three promotions</h3>
+      <p>For each upcoming promotion, starting with the Holiday Peanuts promotion: a demand index for every restaurant, a national total, and the week-by-week sales curve. The other two promotions are revealed to teams at kickoff.</p>
+      <h3>2. Up to three AUV recommendations</h3>
+      <p>What could raise average unit volume (sales per restaurant) through the kids meal or bundle? Price, channel, property choice, timing, region. Find it in the data, size it, and propose a test.</p>
+    </section>
+
+    <section>
+      <h2>How you win</h2>
+      <h3>Forecast Accuracy: pure math</h3>
+      <p>When each promotion ends, one scoring script compares every team's forecast to actual sales. It measures toys sent to the wrong restaurant, toys sent to the wrong distribution center, error in the national total, and sales placed in the wrong week, compared with a simple baseline. RSI's own AI forecast is on the leaderboard too. Beat it.</p>
+      <h3>AUV Growth: judged at the Symposium on April 15, 2027</h3>
+      <p>A panel from RSI, Burger King and MSU scores each team on evidence from the data (30%), size of the opportunity (25%), whether it can actually be done (25%), how to test it (10%), and clarity (10%). One team can win both awards.</p>
+    </section>
+
+    <section>
+      <h2>Key dates</h2>
+      <ul class="dates">
+        <li><strong>Nov 30, 2026</strong><span>Data cut. Your data stops here, the day before the first promotion starts, so every forecast is a true forecast.</span></li>
+        <li><strong>Early 2027</strong><span>Kickoff and forecast deadline, set by MSU.</span></li>
+        <li><strong>Dec to Apr</strong><span>The three promotions run in restaurants and are scored as each one ends.</span></li>
+        <li><strong>April 15, 2027</strong><span>Symposium: teams present, judges score and awards are presented.</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Why it's worth your time</h2>
+      <p>This is the forecasting problem RSI works on for every promotion. Code and models from the competition may shape how toys are planned for the Burger King system, and you'll work with company leaders who make these calls.</p>
+    </section>
+
+    <p class="sponsor">Sponsored by Restaurant Services, Inc. (RSI), Miami, FL, in partnership with the MSU Broad College of Business. Team size, registration and eligibility details come from MSU.</p>
+  </div>
+</main>
+</body>
+</html>
